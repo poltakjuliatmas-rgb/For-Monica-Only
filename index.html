@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Test 😊</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle, #ef87bf, #bbb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+     .card {
+    color: #4598ae;
+    }
+    .card {
+      background: linear-gradient(135deg, #ef8aa8, #fff1da);
+      width: 90vw;
+      max-width: 360px;
+      aspect-ratio: 9 / 18;
+      padding: 32px 24px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .card.fade-out {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .card h2, 
+    .card h3 {
+      font-family: 'Baloo 2', cursive;
+      letter-spacing: 1px;
+    }
+
+    .card h2 {
+      font-weight: 800;
+      font-size: 26px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    button {
+      margin: 14px 10px 0;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .yes-btn { background: #4CAF50; }
+    .yes-btn:hover { background: #43a047; }
+
+    .no-btn { background: #f44336; position: relative; }
+    .no-btn:hover { background: #e53935; }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="app">
+
+  <img src="https://media.tenor.com/zoY2NgoMbJEAAAAi/gojill-the-meow-angry.gif" 
+       style="display:block; margin:0 auto 16px; width:230px; height:180px;">
+
+  <div style="font-size:48px;">⚠️</div>
+  <h2>📝 A Very Serious Test</h2>
+  <p>
+    Warning: Please answer honestly.<br>
+    This test is very important and no cheating 😄<br><br>
+    Are you ready?
+  </p>
+
+  <button id="yesBtn" class="yes-btn" onclick="start()">Yes</button>
+  <button class="no-btn" onclick="growYes()">No</button>
+
+</div>
+
+<script>
+
+function changePage(content, callback = null) {
+    const card = document.getElementById("app");
+    card.classList.add("fade-out");
+
+    setTimeout(() => {
+        card.innerHTML = content;
+        card.classList.remove("fade-out");
+        if (callback) callback();
+    }, 300);
+}
+
+let noCount = 0;
+let smileNoCount = 0;
+
+function growYes() {
+    noCount++;
+    const yesBtn = document.getElementById("yesBtn");
+    if (yesBtn) {
+        yesBtn.style.transform = `scale(${1 + noCount * 0.25})`;
+    }
+}
+
+/* ===============================
+   TRANSITION PAGE
+================================ */
+
+function start() {
+    noCount = 0;
+    transitionPage();
+}
+
+function transitionPage() {
+    changePage(`
+    <img src="https://media.tenor.com/j3y5ndoqyAAAAAAi/let%27s-go-the-super-mario-galaxy-movie.gif"
+           style="display:block; margin:16px auto 0; width:200px; height:200px;">
+
+        <div style="font-size:70px;">✨</div>
+        <h2>Let’s Begin…</h2>
+        <p>Get ready 😌</p>
+    `);
+
+    setTimeout(() => {
+        startRealQuestion();
+    }, 2000);
+}
+
+/* ===============================
+   REAL QUESTIONS
+================================ */
+
+function startRealQuestion() {
+    changePage(`
+      <h2>Is this Monica? 😊</h2>
+      <button class="yes-btn" onclick="smileQuestion()">Yes</button>
+      <button class="no-btn" onclick="notForYou()">No</button>
+    `);
+}
+
+function notForYou() {
+    changePage(`
+      <h2>😄 Oops!</h2>
+      <p>Looks like this one isn’t for you.</p>
+      <p>Please give this to Monica!!!</p>
+
+      <img src="https://media.tenor.com/4Hjm_J72ZEcAAAAi/milk-mocha-bear-cheek-pull.gif"
+           style="display:block; margin:16px auto 0; width:150px; height:150px;">
+
+      <br><br><button class="yes-btn" onclick="startRealQuestion()" 
+              style="margin-top: 24px;">
+              Fine, fine, 😤 I’ll give it
+      </button><br><br>
+    `);
+}
+
+function smileQuestion() {
+    smileNoCount = 0;
+
+    changePage(`
+      <h2>Are you smiling right now? 😊</h2>
+      <button class="yes-btn" onclick="smileSuccess()">Yes 😄</button>
+      <button class="no-btn" id="smileNoBtn" onclick="changeSmileNo()">No 😅</button>
+    `);
+}
+
+function smileSuccess() {
+    changePage(`
+        <h2>Good. That’s all I wanted 😊</h2>
+        <p>You look better already 😁</p>
+    `);
+
+    setTimeout(() => {
+        question2();
+    }, 2000);
+}
+
+function changeSmileNo() {
+    smileNoCount++;
+    const btn = document.getElementById("smileNoBtn");
+
+    if (smileNoCount === 1) {
+        btn.innerText = "Not yet? 😅";
+    } else if (smileNoCount === 2) {
+        btn.innerText = "Maybe a little? 🙂";
+    } else if (smileNoCount === 3) {
+        btn.innerText = "Just a tiny smile? 😌";
+    } else if (smileNoCount === 4) {
+        btn.innerText = "Okay okay, smile now 😆";
+    } else {
+        question2();
+    }
+}
+
+function question2() {
+    changePage(`
+      <h2> Do you want a gift? 🙂🎁</h2>
+      <button class="yes-btn" onclick="final()">Yes</button>
+      <button id="noBtn" class="no-btn">No</button>
+    `, () => {
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseenter", moveNoButton);
+    });
+}
+
+function moveNoButton() {
+
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("app");
+
+    const cardRect = card.getBoundingClientRect();
+    const cardWidth = cardRect.width;
+    const cardHeight = cardRect.height;
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const x = Math.random() * (cardWidth - btnWidth);
+    const y = Math.random() * (cardHeight - btnHeight);
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    for (let i = 0; i < 3; i++) {
+        const sticker = document.createElement('img');
+        sticker.src = 'https://media.tenor.com/ML8iuahL1YAAAAAj/manhphongg.gif';
+        sticker.style.position = 'absolute';
+        sticker.style.width = '70px';
+        sticker.style.height = '70px';
+        sticker.style.left = `${x + Math.random() * btnWidth}px`;
+        sticker.style.top = `${y - 50 - Math.random() * 30}px`;
+        sticker.style.pointerEvents = 'none';
+
+        card.appendChild(sticker);
+        setTimeout(() => sticker.remove(), 1500);
+    }
+}
+
+function final() {
+    changePage(`
+      <img src="https://media.tenor.com/xJv19zMf5u0AAAAj/congrats-molang.gif"
+           style="display:block; margin:0 auto 13px; width:150px; height:150px;">
+
+      <h3>🎉 Yeyy… Congratulations! You passed the test 🎉</h3>
+
+      <p>
+        <h4>Hi Monica...This is your Gift<h4><br>
+        <img src="https://media.tenor.com/OM4qYDgW-ZAAAAAj/date-amor.gif"
+           style="display:block; margin:0 auto 13px; width:150px; height:150px;">
+      </p>
+      <h3>Are you happy? 😊</h3>
+      <button class="yes-btn" onclick="happyPage()">Click this if YES 😆</button>
+    `);
+}
+
+function happyPage() {
+    changePage(`
+      <img src="https://media.tenor.com/uOGPMDXTkwcAAAAj/i-love-you-love-you.gif"
+           style="display:block; margin:0 auto 20px; width:240px; height:240px;">
+
+      <h2>YAAAYYYY 😆</h2>
+      <p>
+        That makes me really happy too 😊<br><br>
+        Mission accomplished ✔️<br>
+        Smile secured 😎✨
+      </p>
+    `);
+}
+</script>
+</body>
+</html>
